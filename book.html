@@ -276,14 +276,15 @@ footer{padding:2.5rem 0}
         <div class="row"><span class="k">Publisher</span><span class="v">Medical Anarchy Press</span></div>
         <div class="row"><span class="k">Kindle</span><span class="v">$9.99 · Kindle+</span></div>
         <div class="row"><span class="k">Paperback</span><span class="v">$24.95 · ISBN 979-8-9962511-0-0</span></div>
-        <div class="row"><span class="k">Audiobook</span><span class="v">$11.99 · Spotify · 8 hr 35 min</span></div>
+        <div class="row"><span class="k">Audiobook</span><span class="v">Spotify · Barnes &amp; Noble · 8 hr 35 min</span></div>
         <div class="retail">
           <a class="btn btn-primary buy" data-retailer="amazon" data-format="kindle" href="#">Amazon · Kindle <span>→</span></a>
           <a class="btn btn-secondary buy" data-retailer="amazon" data-format="paperback" href="#">Amazon · Paperback <span>→</span></a>
           <a class="btn btn-secondary buy" data-retailer="ingramspark" data-format="paperback" href="#">IngramSpark · Paperback <span>→</span></a>
-          <a class="btn btn-secondary buy" data-retailer="barnesandnoble" data-format="paperback" href="#">Barnes &amp; Noble <span>→</span></a>
+          <a class="btn btn-secondary buy" data-retailer="barnesandnoble" data-format="paperback" href="#">Barnes &amp; Noble · Paperback <span>→</span></a>
           <a class="btn btn-secondary buy" data-retailer="bookshop" data-format="paperback" href="#">Bookshop.org <span>→</span></a>
           <a class="btn btn-secondary buy" data-retailer="spotify" data-format="audiobook" href="#">Spotify · Audiobook <span>→</span></a>
+          <a class="btn btn-secondary buy" data-retailer="barnesandnoble" data-format="audiobook" href="#">Barnes &amp; Noble · Audiobook <span>→</span></a>
         </div>
         <p class="fine" style="margin:1rem 0 0">Bookstores can order it by ISBN. Listings at other retailers can take a few days longer to appear than Amazon.</p>
       </div>
@@ -304,7 +305,7 @@ footer{padding:2.5rem 0}
     <div class="accent"></div>
     <h2>Questions</h2>
     <details><summary>Can I read it on Kindle+ (formerly Kindle Unlimited)?</summary><p>Yes. The Kindle edition is enrolled in Kindle+, Amazon's reading subscription formerly called Kindle Unlimited, so members can read it at no extra cost.</p></details>
-    <details><summary>Is there an audiobook?</summary><p>Yes. The audiobook is <a href="https://open.spotify.com/show/0zNXnATfjXoVvVpZ1l9nOc" target="_blank" rel="noopener" style="color:var(--off-white)">available on Spotify</a> (8 hours 35 minutes). Listeners can download every chart, table and diagram from the book in the free <a href="/companion" style="color:var(--off-white)">audiobook companion PDF</a>.</p></details>
+    <details><summary>Is there an audiobook?</summary><p>Yes. The audiobook is <a href="https://open.spotify.com/show/0zNXnATfjXoVvVpZ1l9nOc" target="_blank" rel="noopener" style="color:var(--off-white)">available on Spotify</a> and <a href="https://www.barnesandnoble.com/w/the-chemically-castrated-generation-david-walters/1151756712?ean=2940208283479" target="_blank" rel="noopener" style="color:var(--off-white)">Barnes &amp; Noble</a> (8 hours 35 minutes), narrated with an AI voice. Listeners can download every chart, table and diagram from the book in the free <a href="/companion" style="color:var(--off-white)">audiobook companion PDF</a>.</p></details>
     <details><summary>Do I need a science background to follow it?</summary><p>No. It was written so a motivated reader with no medical training can follow the argument from first principles to clinical action — while keeping the evidence intact for physicians.</p></details>
     <details><summary>I'm a patient of Dr. Walters. Should I read it?</summary><p>Only if you want to. The book explains the reasoning behind the approach used in the clinic, but your care doesn't depend on it. Questions about your own treatment belong in a visit, not a book.</p></details>
     <details><summary>Is this medical advice?</summary><p>No. The book is an informational resource. Do not start, stop or change any medication based on it without talking to your own physician.</p></details>
@@ -344,6 +345,7 @@ var LINKS = {
   amazon_kindle:     "https://www.amazon.com/dp/B0HHZBM9V4",
   amazon_paperback:  "https://www.amazon.com/dp/B0HNRHJ6PW",
   barnesandnoble:    "",
+  barnesandnoble_audiobook: "https://www.barnesandnoble.com/w/the-chemically-castrated-generation-david-walters/1151756712?ean=2940208283479",
   bookshop:          "",
   ingramspark:       "https://shop.ingramspark.com/b/084?params=4FuXJgzWF3WyZZLLgzeZXnZ4YqD2zVxLa6fnJVCyW9y",
   spotify:           "https://open.spotify.com/show/0zNXnATfjXoVvVpZ1l9nOc"
@@ -369,7 +371,8 @@ var src = params.get("utm_source") || (goMatch && GO[goMatch[1]]) || params.get(
 
 document.querySelectorAll("a.buy").forEach(function(a){
   var key = a.dataset.retailer === "amazon" ? "amazon_" + a.dataset.format : a.dataset.retailer;
-  a.href = LINKS[key] || FALLBACK[key];
+  var fkey = a.dataset.retailer + "_" + a.dataset.format; // format-specific link, e.g. barnesandnoble_audiobook
+  a.href = LINKS[fkey] || LINKS[key] || FALLBACK[key];
   a.target = "_blank"; a.rel = "noopener";
   a.addEventListener("click", function(){
     try { plausible("Buy Click", {props:{retailer:a.dataset.retailer, format:a.dataset.format, channel:src}}); } catch(e){}
