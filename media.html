@@ -52,7 +52,7 @@ strong{color:var(--off-white);font-weight:600}
 h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;letter-spacing:-.02em;margin:1.1rem 0 1.1rem}
 h1 em{font-style:italic;color:var(--coral-bright)}
 .lede{font-size:1.05rem;max-width:46ch}
-.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 1rem}.btns .dl{display:flex;flex-wrap:wrap;gap:.75rem;flex-basis:100%}
 .btn{display:inline-flex;align-items:center;gap:.6rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.5rem;border-radius:2px;text-decoration:none;transition:all .2s;cursor:pointer;border:none}
 .btn-primary{background:var(--coral);color:#fff}.btn-primary:hover{background:#c0141b;transform:translateY(-1px)}
 .btn-secondary{background:transparent;color:var(--off-white);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--off-white);transform:translateY(-1px)}
@@ -116,7 +116,10 @@ footer{padding:2.5rem 0}
       <p class="lede">Physician, PhD in reproductive endocrinology, and author of <strong>The Chemically Castrated Generation</strong>, on why young men today have lower testosterone than their fathers and grandfathers, and how to get it back.</p>
       <div class="btns">
         <a class="btn btn-primary" href="mailto:doc@drdavidwalters.com?subject=Podcast%20interview%20request" data-book>Book an interview →</a>
-        <a class="btn btn-secondary" href="/walters-headshot.jpg" download>Download headshot ↓</a>
+        <div class="dl">
+          <a class="btn btn-secondary" href="/walters-headshot.jpg" download>Download headshot ↓</a>
+          <a class="btn btn-secondary" href="/Dr-David-Walters-Media-Sheet.pdf" download>Download media sheet ↓</a>
+        </div>
       </div>
       <div class="fine">Booking: doc@drdavidwalters.com · Remote or in person</div>
     </div>
